@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rekrutacja Admin</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#f5f6fa;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+color:#111;
+}
+
+/* tło */
+.blob{
+position:absolute;
+width:500px;
+height:500px;
+border-radius:50%;
+filter:blur(120px);
+opacity:0.2;
+}
+
+.b1{background:#c7d2fe;top:-150px;left:-150px;}
+.b2{background:#fbcfe8;bottom:-150px;right:-150px;}
+.b3{background:#bae6fd;top:40%;left:50%;}
+
+/* płatki */
+.petal{
+position:absolute;
+top:-10px;
+width:12px;
+height:12px;
+background:#f9a8d4;
+border-radius:50% 0 50% 0;
+opacity:0.8;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-10vh) rotate(0deg);
+opacity:0;
+}
+10%{opacity:1}
+100%{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+}
+
+/* karta */
+.card{
+width:480px;
+background:white;
+border-radius:18px;
+padding:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+z-index:10;
+}
+
+h1{margin:0;font-size:20px}
+p{opacity:0.6;font-size:13px}
+
+.form-box{
+max-height:460px;
+overflow-y:auto;
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin:6px 0;
+border-radius:10px;
+border:1px solid #ddd;
+outline:none;
+background:#fafafa;
+}
+
+textarea{height:60px;resize:none}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:12px;
+background:#a5b4fc;
+cursor:pointer;
+font-weight:bold;
+}
+
+.status{
+display:none;
+text-align:center;
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+
+<!-- karta -->
+<div class="card">
+
+<h1>Rekrutacja Admin</h1>
+<p>Wypełnij wszystkie pytania</p>
+
+<div class="form-box">
+<form id="form">
+
+<input id="nick" placeholder="Nick" required>
+<input id="age" type="number" min="12" max="15" placeholder="Wiek" required>
+
+<textarea id="q1" placeholder="Czy miałeś doświadczenie jako admin?"></textarea>
+<textarea id="q2" placeholder="Jak reagujesz na konflikty?"></textarea>
+<textarea id="q3" placeholder="Dlaczego chcesz admina?"></textarea>
+
+<button type="submit">Wyślij</button>
+
+</form>
+</div>
+
+<div class="status" id="status">Wysyłanie...</div>
+
+</div>
+
+<script>
+const webhook = "WSTAW_TUTAJ_WEBHOOK";
+
+/* webhook */
+document.getElementById("form").addEventListener("submit", async (e)=>{
+e.preventDefault();
+
+const payload = {
+content:`📩 Nowa rekrutacja:
+Nick: ${nick.value}
+Wiek: ${age.value}
+Q1: ${q1.value}
+Q2: ${q2.value}
+Q3: ${q3.value}`
+};
+
+await fetch(webhook,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(payload)
+});
+
+document.getElementById("status").style.display="block";
+document.getElementById("status").innerText="Wysłano ✔";
+});
+
+/* 🍃 płatki sakury */
+function createPetal(){
+const petal = document.createElement("div");
+petal.classList.add("petal");
+
+petal.style.left = Math.random() * 100 + "vw";
+petal.style.animationDuration = (5 + Math.random() * 5) + "s";
+petal.style.opacity = Math.random();
+
+document.body.appendChild(petal);
+
+setTimeout(()=>{
+petal.remove();
+},10000);
+}
+
+setInterval(createPetal, 200);
+</script>
+
+</body>
+</html>
